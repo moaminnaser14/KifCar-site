@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KifCar Design System - Automotive Excellence */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Base Colors */
+    --background: 0 0% 98%;
+    --foreground: 210 25% 8%;
+    
+    /* KifCar Brand Colors */
+    --kif-green: 142 76% 36%;
+    --kif-green-light: 142 76% 45%;
+    --kif-green-dark: 142 76% 28%;
+    --car-red: 0 84% 60%;
+    --car-red-light: 0 84% 68%;
+    --car-red-dark: 0 84% 50%;
+    --accent-gold: 45 93% 58%;
+    
+    /* Automotive Grays */
+    --steel-gray: 210 15% 20%;
+    --platinum: 210 8% 85%;
+    --chrome: 210 10% 92%;
+    
+    /* Semantic Colors */
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 210 10% 92%;
+    --secondary-foreground: 210 25% 8%;
+    
+    /* Card & Surface */
+    --card: 0 0% 100%;
+    --card-foreground: 210 25% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 25% 8%;
+    
+    /* Interactive States */
+    --muted: 210 10% 92%;
+    --muted-foreground: 210 15% 45%;
+    --accent: 45 93% 58%;
+    --accent-foreground: 210 25% 8%;
+    
+    /* Functional Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 15% 88%;
+    --input: 210 15% 88%;
+    --ring: 142 76% 36%;
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-kif: linear-gradient(135deg, hsl(var(--kif-green)), hsl(var(--kif-green-light)));
+    --gradient-car: linear-gradient(135deg, hsl(var(--car-red)), hsl(var(--car-red-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--kif-green)) 0%, hsl(var(--car-red)) 100%);
+    --gradient-premium: linear-gradient(135deg, hsl(var(--steel-gray)), hsl(var(--platinum)));
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 25px -5px hsl(var(--kif-green) / 0.1);
+    --shadow-car: 0 20px 40px -10px hsl(var(--steel-gray) / 0.15);
+    --shadow-glow: 0 0 20px hsl(var(--accent-gold) / 0.3);
+  }
+
+  .dark {
+    --background: 210 25% 8%;
+    --foreground: 0 0% 98%;
+    --kif-green: 142 76% 45%;
+    --car-red: 0 84% 68%;
+    --card: 210 20% 12%;
+    --card-foreground: 0 0% 98%;
+    --primary: 142 76% 45%;
+    --border: 210 20% 20%;
+    --shadow-elegant: 0 10px 25px -5px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  /* RTL Support */
+  [dir="rtl"] {
+    text-align: right;
+  }
+  
+  [dir="rtl"] .flex {
+    flex-direction: row-reverse;
+  }
+}
+
+@layer components {
+  /* Automotive Animations */
+  .car-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-car;
+  }
+  
+  .gradient-kif {
+    background: var(--gradient-kif);
+  }
+  
+  .gradient-car {
+    background: var(--gradient-car);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* WhatsApp Integration */
+  .whatsapp-pulse {
+    @apply animate-pulse bg-green-500 hover:bg-green-600;
+    animation: whatsapp-glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes whatsapp-glow {
+    from {
+      box-shadow: 0 0 10px #10b981;
+    }
+    to {
+      box-shadow: 0 0 20px #10b981, 0 0 30px #10b981;
+    }
+  }
+  
+  /* Loading Animations */
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .slide-in {
+    animation: slideIn 0.6s ease-out forwards;
+  }
+}
